@@ -5,6 +5,7 @@ rolling-element bearing dynamics.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Julia](https://img.shields.io/badge/Julia-%E2%89%A51.10-9558B2.svg)](https://julialang.org)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20805935.svg)](https://doi.org/10.5281/zenodo.20805935)
 
 OpenBEARD (Julia package `OpenTBEAD`) is a fully transient multibody-dynamics
 solver for angular-contact ball bearings (deep-groove bearings being the
@@ -86,11 +87,16 @@ manuscript; no ADORE binaries or raw ADORE output are redistributed here.
 
 ## Citation
 
-If you use OpenBEARD in your research, please cite the accompanying paper:
+If you use OpenBEARD in your research, please cite the accompanying paper
+(in preparation) and the archived software release:
 
 > Yu, X. OpenBEARD: An Open-Source, Differentiable, and Self-Auditing Solver
 > for Transient Rolling-Element Bearing Dynamics, Cross-Verified against ADORE.
 > 2026.
+
+Software (v0.9.0) archived on Zenodo:
+[10.5281/zenodo.20805936](https://doi.org/10.5281/zenodo.20805936)
+(concept DOI, all versions: [10.5281/zenodo.20805935](https://doi.org/10.5281/zenodo.20805935)).
 
 ## License
 
