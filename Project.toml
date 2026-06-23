@@ -1,6 +1,6 @@
 name = "OpenTBEAD"
 uuid = "73b7cf55-00bd-4687-baf4-ba873f58a7fa"
-authors = ["Xinlu Yu <yuxinluhk@gmail.com>"]
+authors = ["Xinlu Yu <yuxinlu@nbu.edu.cn>"]
 version = "0.9.0"
 
 [deps]
