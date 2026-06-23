@@ -88,10 +88,10 @@ manuscript; no ADORE binaries or raw ADORE output are redistributed here.
 
 If you use OpenBEARD in your research, please cite the accompanying paper:
 
-> Lu, Y. OpenBEARD: An Open-Source, Differentiable, and Self-Auditing Solver
+> Yu, X. OpenBEARD: An Open-Source, Differentiable, and Self-Auditing Solver
 > for Transient Rolling-Element Bearing Dynamics, Cross-Verified against ADORE.
 > 2026.
 
 ## License
 
-Released under the [MIT License](LICENSE). © 2026 Yuxin Lu.
+Released under the [MIT License](LICENSE). © 2026 Xinlu Yu.
