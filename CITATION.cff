@@ -15,7 +15,7 @@ authors:
 version: "0.9.0"
 date-released: "2026-06-23"
 license: MIT
-repository-code: "https://github.com/YUXinluhk/OpenBEARD-solver"
+repository-code: "https://github.com/yxlnbu/OpenBEARD-solver"
 keywords:
   - rolling-element bearing
   - multibody dynamics
