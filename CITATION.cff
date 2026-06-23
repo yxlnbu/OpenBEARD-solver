@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "OpenBEARD: An Open-Source, Differentiable, and Self-Auditing Solver for Transient Rolling-Element Bearing Dynamics"
+abstract: >-
+  Open-source, differentiable, and self-auditing transient multibody-dynamics
+  solver for angular-contact ball bearings (Julia package OpenTBEAD),
+  cross-verified against the published ADORE references of Gupta.
+type: software
+authors:
+  - family-names: "Lu"
+    given-names: "Yuxin"
+    email: "yuxinluhk@gmail.com"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # add your ORCID
+    # affiliation: "Your institution"                   # add your affiliation
+version: "0.9.0"
+date-released: "2026-06-23"
+license: MIT
+repository-code: "https://github.com/YUXinluhk/OpenBEARD-solver"
+keywords:
+  - rolling-element bearing
+  - multibody dynamics
+  - elastohydrodynamic lubrication
+  - transient simulation
+  - automatic differentiation
+  - Julia
+  - verification and validation

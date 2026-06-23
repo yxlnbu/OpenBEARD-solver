@@ -1,0 +1,21 @@
+{
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "title": "OpenBEARD: An Open-Source, Differentiable, and Self-Auditing Solver for Transient Rolling-Element Bearing Dynamics",
+  "version": "v0.9.0",
+  "description": "Open-source, differentiable, and self-auditing transient multibody-dynamics solver for angular-contact ball bearings (Julia package OpenTBEAD). It advances a 40+13Z-component state under coupled Hertzian contact, Hamrock-Dowson and full-multigrid elastohydrodynamic lubrication, thermal-elastohydrodynamic traction, and centrifugal/press-fit clearance models, with nondimensionalized implicit stiff time integration and a built-in metriplectic conservation audit (energy closure, the second law per dissipation channel, and the gyroscopic-power identity). Cross-verified against two published ADORE references of Gupta. Released under the MIT License.",
+  "creators": [
+    { "name": "Lu, Yuxin" }
+  ],
+  "keywords": [
+    "rolling-element bearing",
+    "multibody dynamics",
+    "elastohydrodynamic lubrication",
+    "transient simulation",
+    "automatic differentiation",
+    "Julia",
+    "verification and validation",
+    "energy conservation"
+  ]
+}
