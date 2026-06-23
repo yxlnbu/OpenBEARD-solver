@@ -1,0 +1,17 @@
+########## 1. QUASI-STATIC vs ADORE eval step0 (per-ball RMS% / max%) ##########
+   rpm  aout RMS%   ain RMS%  Qout RMS%   Qin RMS%
+  1909       0.46       0.47       0.50       0.54
+ 10000       4.19       9.09       4.21       8.86
+ 20000       0.24       0.14       0.20       0.16
+
+########## 2. TRANSIENT (20krpm, constrained IR) vs ADORE step100 ##########
+alpha_o OB 3.04-7.62  ADORE 4.07-8.29
+alpha_i OB 27.51-30.39  ADORE 27.5-30.17
+Q_o     OB 2114-2587  ADORE 2071-2550
+Q_i     OB 271-775  ADORE 294-796
+cage ratio OB 0.4635  ADORE 0.4577
+spin/roll_i OB 0.479-0.559 (steady)  IC 0.407-0.526  ADORE step0 0.38-0.51 step100 0.41-0.49
+spin/roll_o OB 0.0672 (steady, ~0 -> outer-race control)
+
+ENERGY/MOMENTUM AUDIT: closure |err|=2.475e-02 J (3.34e-06 of E_mech=7420J); 2nd-law violations=0/151; max|P_gyro|=8.47e-21 W
+max|power residual|=2.550e+01 W

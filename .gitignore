@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------------------
+# Proprietary ADORE evaluation software and its outputs — third-party,
+# NOT redistributable. These are intentionally excluded from this repository.
+# ---------------------------------------------------------------------------
+AdoreEvaluationWin/
+AdoreQS_Windows/
+AdoreRuns/
+vv_adore/adore_runs/
+*.zip
+
+# Manuscript withheld pending publication — kept locally, NOT in this repo.
+# (Will be added once the paper is accepted.)
+paper/
+
+# ---------------------------------------------------------------------------
+# Build artifacts and caches
+# ---------------------------------------------------------------------------
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+
+# Python
+__pycache__/
+*.pyc
+
+# Julia
+/docs/build/
+*.jl.cov
+*.jl.mem
+
+# Editor / backup cruft
+*.bak
+*.bak2
+*~
+.DS_Store
+Thumbs.db
