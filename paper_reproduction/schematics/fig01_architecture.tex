@@ -1,0 +1,28 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=2mm]},
+  layer/.style={draw,rounded corners=2pt,minimum width=80mm,minimum height=8mm,align=center,fill=blue!6},
+  grp/.style={draw=black!45,rounded corners=3pt,inner sep=2.2mm},
+  aud/.style={draw,rounded corners=2pt,minimum width=33mm,minimum height=8mm,align=center,fill=orange!12}]
+  \node[layer,fill=black!7] (cfg) {\textbf{Configuration} --- geometry, material, lubricant (immutable)};
+  \node[layer,below=2.2mm of cfg] (phys) {\textbf{Physics} --- Hertz, EHL, traction, drag, thermal, cage};
+  \node[layer,below=2.2mm of phys] (tr) {\textbf{Coordinate transforms} --- quaternion kinematics, frames};
+  \node[layer,below=2.2mm of tr] (nd) {\textbf{Nondimensionalization}};
+  \node[layer,below=2.2mm of nd] (qs) {\textbf{Quasi-static equilibrium} --- Jones--Harris $4Z{+}5$};
+  \node[layer,below=2.2mm of qs] (dyn) {\textbf{Dynamics} --- state assembly, ODE RHS, stiff driver};
+  \node[layer,below=2.2mm of dyn,fill=black!7] (io) {\textbf{Input / output}};
+  \foreach \a/\b in {cfg/phys,phys/tr,tr/nd,nd/qs,qs/dyn,dyn/io} \draw[->] (\a)--(\b);
+  \begin{scope}[on background layer]
+    \node[grp,fit=(phys)(tr),label={[rotate=90,anchor=south,font=\scriptsize\itshape]left:stateless kernel}] {};
+    \node[grp,fit=(nd)(qs)(dyn),label={[rotate=90,anchor=south,font=\scriptsize\itshape]left:numerics}] {};
+  \end{scope}
+  \node[aud,right=12mm of dyn] (audit) {\textbf{Conservation audit}};
+  \node[font=\scriptsize,below=0.6mm of audit,align=center,text=black!70]
+       {energy closure\\2nd-law / channel\\gyroscopic power};
+  \draw[->,dashed] (dyn.east) -- (audit.west) node[midway,above,font=\scriptsize]{state};
+  \node[font=\scriptsize\itshape,anchor=north west,text=black!70] at ([yshift=-1mm]io.south west)
+       {state vector: $40+13Z$ states (inner ring 10, cage 12, each ball 13, guide-patch 3, thermal 6, accumulators 9)};
+\end{tikzpicture}
+\end{document}

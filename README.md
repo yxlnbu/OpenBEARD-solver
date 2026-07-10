@@ -76,6 +76,7 @@ of ten seconds on a single desktop core.
 |------|----------|
 | `src/` | The `OpenTBEAD` package: `Config`, `Physics` (Hertz, EHL, traction, thermal, kinematics), `Transforms`, `Scales`, `QuasiStatic`, `Dynamics`, `IO`, and the conservation audit. |
 | `vv_adore/` | Verification & validation drivers and analysis scripts. |
+| `paper_reproduction/` | Archived figure data, plotting programs, TikZ schematics, table-generation scripts, and a one-command reproduction runner for every paper figure and table. |
 | `Project.toml`, `Manifest.toml` | Julia environment (exact, reproducible dependency versions). |
 
 ## A note on ADORE

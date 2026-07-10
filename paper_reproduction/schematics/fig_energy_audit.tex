@@ -1,0 +1,128 @@
+%==============================================================================
+%  fig_energy_audit.tex  --  metriplectic energy-audit STRUCTURE (Methods figure)
+%
+%  Orthogonal / Manhattan routing, grid-aligned, center/edge-aligned columns.
+%  This is a SCHEMATIC of what the audit verifies -- it carries NO computed
+%  numbers (no residual values, no energy magnitudes, no channel fractions);
+%  band risers are equal width.  Each green callout states only the identity /
+%  constraint that the corresponding check enforces.
+%
+%  Standalone preview:  pdflatex fig_energy_audit.tex
+%  Drop into manuscript: copy the \begin{tikzpicture}...\end{tikzpicture} block
+%  into a figure environment.  openbeard_applsci.tex already loads tikz with
+%  {arrows.meta,positioning,calc,fit,backgrounds,patterns}; no extra library needed.
+%==============================================================================
+\documentclass[border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,backgrounds,fit}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  >={Stealth[length=2.6mm]},
+  src/.style={draw=black!55,fill=black!6,rounded corners=2pt,align=center,
+              text width=24mm,minimum height=10mm},
+  agg/.style={draw=black!65,fill=black!12,rounded corners=2pt,align=center,
+              text width=22mm,minimum height=13mm},
+  ledger/.style={draw=green!45!black,line width=1pt,fill=green!9,rounded corners=3pt,
+              align=center,text width=34mm,minimum height=16mm},
+  store/.style={draw=blue!55,fill=blue!8,rounded corners=2pt,align=center,
+              text width=33mm,minimum height=12mm},
+  storeagg/.style={draw=blue!60,fill=blue!16,rounded corners=2pt,align=center,
+              text width=22mm,minimum height=13mm},
+  dissagg/.style={draw=orange!80!black,fill=orange!16,rounded corners=2pt,align=center,
+              text width=22mm,minimum height=13mm},
+  grp/.style={draw=orange!75!black,fill=orange!7,rounded corners=3pt,align=center,
+              text width=52mm,minimum height=15mm},
+  therm/.style={draw=red!65,fill=red!12,rounded corners=2pt,align=center,
+              text width=27mm,minimum height=13mm},
+  check/.style={draw=green!50!black,dashed,fill=green!6,rounded corners=2pt,align=left,
+              text width=40mm,inner sep=3pt,font=\scriptsize},
+  wire/.style={draw=black!55,line width=0.9pt,rounded corners=2pt},
+  flow/.style={->,draw=black!55,line width=0.9pt,rounded corners=2pt},
+  feed/.style={->,draw=red!60,dashed,line width=0.9pt},
+  lead/.style={draw=green!55!black,dashed,->,line width=0.7pt,rounded corners=2pt},
+]
+
+% ============================ NODES (grid) ====================================
+% column x-centres:  S=0  W=3.0  L=6.4  A=9.8  detail-west=12.55  T=19.9
+% detail boxes share a LEFT edge (x=12.55) so every fan-out stub is equal length.
+
+% --- sources ---
+\node[src] (drive) at (0, 1.15) {Drive torque\\\footnotesize(shaft spin-up)};
+\node[src] (load)  at (0,-1.15) {Applied loads\\\footnotesize(thrust $+$ radial)};
+% --- external work ---
+\node[agg] (wext) at (3.0,0) {$\Delta W_{\mathrm{ext}}$\\\footnotesize external work};
+% --- ledger / closure ---
+\node[ledger] (ledger) at (6.4,0)
+   {\textbf{Energy ledger}\\[1pt]$\Delta W_{\mathrm{ext}}=$\\$\Delta E_{\mathrm{mech}}+\Delta H_{\mathrm{gen}}$};
+% --- aggregates ---
+\node[storeagg] (emech) at (9.8, 2.4) {$\Delta E_{\mathrm{mech}}$\\\footnotesize mech.\ energy};
+\node[dissagg]  (hgen)  at (9.8,-2.4) {$\Delta H_{\mathrm{gen}}$\\\footnotesize generated heat};
+% --- storage detail (anchor west, aligned left edge) ---
+\node[store,anchor=west] (ke) at (12.55, 3.3) {Kinetic energy\\\footnotesize inner ring, cage, $Z$ balls};
+\node[store,anchor=west] (pe) at (12.55, 1.5) {Elastic strain $+$ gravity PE};
+% --- dissipation groups (anchor west, aligned left edge) ---
+\node[grp,anchor=west] (gA) at (12.55,-1.5)
+   {\textbf{Sign-definite dampers}\\[1pt]
+    {\footnotesize(each $\ge 0$)}\\[2pt]
+    {\footnotesize squeeze film $\cdot$ structural $\cdot$ drag}\\
+    {\footnotesize churning $\cdot$ pocket $\cdot$ pilot $\cdot$ cage--oil}};
+\node[grp,anchor=west] (gB) at (12.55,-3.6)
+   {\textbf{Traction--spin--rolling family}\\[1pt]
+    {\footnotesize($\Sigma\ge 0$, cross-terms)}\\[2pt]
+    {\footnotesize roll $\cdot$ lateral $\cdot$ spin $\cdot$ Heathcote}};
+% --- thermal sink + feedback ---
+\node[therm] (th) at (19.9,-2.45) {6-node thermal\\network};
+\node[font=\scriptsize\itshape,text=red!60!black,align=center,text width=30mm] (fb)
+   at (19.9,-4.7) {$T_i\!\to$ viscosity \&\\thermal expansion};
+
+% ============================ ORTHOGONAL FLOWS ================================
+% sources -> external work
+\draw[flow] (drive.east) -| (wext.north);
+\draw[flow] (load.east)  -| (wext.south);
+% external work -> ledger
+\draw[flow] (wext.east) -- (ledger.west);
+% ledger -> split junction -> aggregates  (equal-width risers; no magnitudes)
+\coordinate (J) at (9.8,0);
+\draw[wire] (ledger.east) -- (J);
+\draw[->,draw=blue!55,line width=1.1pt]        (J) -- (emech.south);
+\draw[->,draw=orange!70!black,line width=1.1pt] (J) -- (hgen.north);
+% mechanical energy -> KE / PE  (bus B1 + equal branches)
+\coordinate (B1) at (11.4,2.4);
+\draw[wire] (emech.east) -- (B1);
+\draw[flow] (B1) |- (ke.west);
+\draw[flow] (B1) |- (pe.west);
+% generated heat -> damper groups  (bus B2 + equal branches)
+\coordinate (B2) at (11.4,-2.4);
+\draw[wire] (hgen.east) -- (B2);
+\draw[flow] (B2) |- (gA.west);
+\draw[flow] (B2) |- (gB.west);
+% damper groups -> thermal network  (merge at bus B3)
+\coordinate (B3) at (18.2,-2.45);
+\draw[wire] (gA.east) -| (B3);
+\draw[wire] (gB.east) -| (B3);
+\draw[flow] (B3) -- (th.west);
+% feedback
+\draw[feed] (th.south) -- (fb.north);
+
+% ============================ AUDIT CHECKS (identities only) ==================
+\node[check] (c1) at (6.4,4.3)
+   {\textbf{C1\ \ Energy closure}\\$\Delta E_{\mathrm{mech}}-\Delta W_{\mathrm{ext}}+\Delta H_{\mathrm{gen}}\equiv 0$};
+\draw[lead] (c1.south) -- (ledger.north);
+
+\node[check] (c4) at (10.8,4.3)
+   {\textbf{C4\ \ Power-residual oracle}\\$\dot E_{\mathrm{kin}}\big|_{\mathrm{state}}=\sum\mathbf F\!\cdot\!\mathbf v+\sum\mathbf M\!\cdot\!\boldsymbol\omega$};
+\draw[lead] (c4.south) |- (emech.north);
+
+\node[check] (c3) at (18.4,3.3)
+   {\textbf{C3\ \ Gyroscopic power}\\$\boldsymbol\omega\!\cdot\!(\boldsymbol\omega\times I\boldsymbol\omega)\equiv 0$};
+\draw[lead] (c3.west) -- (ke.east);
+
+\node[check] (c2) at (15.15,-5.7)
+   {\textbf{C2\ \ Per-channel 2nd law}\\each sign-definite damper $\ge 0$;\\traction family $\Sigma\ge 0$\\in aggregate};
+\draw[lead] (c2.north) -- (gB.south);
+
+\end{tikzpicture}
+\end{document}

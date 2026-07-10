@@ -1,0 +1,37 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[font=\small,>={Stealth[length=2.2mm]},scale=1.15,
+   hatch/.style={pattern=north east lines,pattern color=black!45}]
+  \fill[hatch] (-2.7,1.04) -- (-0.73,1.04) arc[start angle=125,end angle=55,radius=1.27]
+       -- (2.7,1.04) -- (2.7,2.15) -- (-2.7,2.15) -- cycle;
+  \draw[thick] (-2.7,1.04) -- (-0.73,1.04) arc[start angle=125,end angle=55,radius=1.27] -- (2.7,1.04);
+  \draw[thick] (-2.7,1.04)--(-2.7,2.15)--(2.7,2.15)--(2.7,1.04);
+  \fill[black!12] (-2.7,2.15) rectangle (2.7,2.5); \draw (-2.7,2.5)--(2.7,2.5);
+  \fill[hatch] (-2.4,-1.04) -- (-0.73,-1.04) arc[start angle=235,end angle=305,radius=1.27]
+       -- (2.4,-1.04) -- (2.4,-2.0) -- (-2.4,-2.0) -- cycle;
+  \draw[thick] (-2.4,-1.04) -- (-0.73,-1.04) arc[start angle=235,end angle=305,radius=1.27] -- (2.4,-1.04);
+  \draw[thick] (-2.4,-1.04)--(-2.4,-2.0)--(2.4,-2.0)--(2.4,-1.04);
+  \fill[pattern=vertical lines,pattern color=black!40] (-2.4,-2.0) rectangle (2.4,-2.7);
+  \draw (-2.4,-2.0)--(2.4,-2.0); \draw (-2.4,-2.7)--(2.4,-2.7);
+  \node[font=\scriptsize,anchor=west,text=black!70] at (2.45,-2.0) {press fit};
+  \shade[ball color=blue!35] (0,0) circle (1.15);
+  \draw[densely dashed,gray] (0,-1.55) -- (0,1.55);
+  \draw[->,thick] (0,0) -- (70:1.15);  \fill (70:1.27) circle (1pt);
+  \draw[->,thick] (0,0) -- (235:1.15); \fill (235:1.27) circle (1pt);
+  \draw[->] (90:0.55) arc (90:70:0.55);    \node at (80:0.74) {$\alpha_o$};
+  \draw[->] (270:0.55) arc (270:235:0.55); \node at (252:0.78) {$\alpha_i$};
+  \draw[densely dashed,thick,blue!60!black] (28:1.7) -- (208:1.7);
+  \node[blue!60!black,font=\scriptsize] at (28:1.95) {$\omega_R$};
+  \draw[dash dot,thick] (-3.0,-3.2) -- (3.4,-3.2);
+  \node[anchor=west] at (3.0,-3.0) {axis, $\Omega$};
+  \draw[<->] (-2.85,-3.2) -- (-2.85,0);
+  \node[fill=white,inner sep=1pt,font=\scriptsize] at (-2.85,-1.6) {$d_m/2$};
+  \draw[<->] (1.30,-1.15) -- (1.30,1.15);
+  \node[fill=white,inner sep=1pt,font=\scriptsize] at (1.30,0) {$D_w$};
+  \node[anchor=west,font=\scriptsize] at (-2.65,1.75) {outer ring};
+  \node[anchor=west,font=\scriptsize] at (-2.35,-1.6) {inner ring};
+  \node[font=\scriptsize,text=white] at (-0.42,0.4) {ball};
+\end{tikzpicture}
+\end{document}
